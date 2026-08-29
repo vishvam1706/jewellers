@@ -1,18 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap');
 @import "tailwindcss";
 
 /* ── Tailwind v4 Design Tokens ─────────────────────────────────── */
 @theme {
-  --color-gold: #c9a84c;
-  --color-gold-light: #e2c97e;
-  --color-gold-dark: #9a7a2f;
-  --color-bg: #0a0905;
-  --color-bg2: #120f08;
-  --color-bg3: #1a1510;
-  --color-cream: #f5f0e8;
-  --color-cream-dim: #b8b0a0;
-  --color-stone: #2a2520;
-  --color-site-white: #faf7f2;
+  --color-gold: #d4af37;
+  --color-gold-light: #f5e2a3;
+  --color-gold-dark: #9e7d23;
+  
+  --color-purple: #6b21a8;
+  --color-purple-deep: #2d0b38;
+  --color-purple-royal: #4a154b;
+  --color-purple-glow: #a855f7;
+  --color-purple-light: #c084fc;
+
+  --color-bg: #0d0614;
+  --color-bg2: #150a21;
+  --color-bg3: #1e0d2e;
+  --color-cream: #f9f5ff;
+  --color-cream-dim: #c5b8d4;
+  --color-stone: #281438;
+  --color-site-white: #ffffff;
 
   --font-serif: 'Cormorant Garamond', serif;
   --font-sans: 'DM Sans', sans-serif;
@@ -20,16 +27,21 @@
 
 /* ── CSS Custom Properties (kept for inline style refs) ─────────── */
 :root {
-  --gold: #c9a84c;
-  --gold-light: #e2c97e;
-  --gold-dark: #9a7a2f;
-  --bg: #0a0905;
-  --bg-2: #120f08;
-  --bg-3: #1a1510;
-  --cream: #f5f0e8;
-  --cream-dim: #b8b0a0;
-  --stone: #2a2520;
-  --white: #faf7f2;
+  --gold: #d4af37;
+  --gold-light: #f5e2a3;
+  --gold-dark: #9e7d23;
+  --purple: #6b21a8;
+  --purple-deep: #2d0b38;
+  --purple-royal: #4a154b;
+  --purple-glow: #a855f7;
+  --purple-light: #c084fc;
+  --bg: #0d0614;
+  --bg-2: #150a21;
+  --bg-3: #1e0d2e;
+  --cream: #f9f5ff;
+  --cream-dim: #c5b8d4;
+  --stone: #281438;
+  --white: #ffffff;
 }
 
 html {
@@ -52,27 +64,27 @@ h4 {
 }
 
 ::selection {
-  background: var(--gold);
-  color: var(--bg);
+  background: #4a154b;
+  color: #f5e2a3;
 }
 
 ::-webkit-scrollbar {
-  width: 4px;
+  width: 5px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg);
+  background: #0d0614;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--gold-dark);
-  border-radius: 2px;
+  background: linear-gradient(to bottom, #9e7d23, #4a154b);
+  border-radius: 3px;
 }
 
 /* ── Reusable component classes ─────────────────────────────────── */
 .eyebrow {
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.6rem;
+  font-size: 0.62rem;
   font-weight: 500;
   letter-spacing: 0.25em;
   text-transform: uppercase;
@@ -90,6 +102,15 @@ h4 {
 }
 
 .shimmer-text {
+  background: linear-gradient(90deg, #d4af37 0%, #f5e2a3 25%, #c084fc 50%, #f5e2a3 75%, #d4af37 100%);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4.5s linear infinite;
+}
+
+.shimmer-gold {
   background: linear-gradient(90deg, var(--gold-dark) 0%, var(--gold-light) 40%, var(--gold-dark) 60%, var(--gold) 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
@@ -99,10 +120,9 @@ h4 {
 }
 
 @keyframes pulse-line {
-
   0%,
   100% {
-    opacity: 0.4;
+    opacity: 0.3;
   }
 
   50% {
@@ -113,7 +133,7 @@ h4 {
 .section-reveal {
   opacity: 0;
   transform: translateY(40px);
-  transition: opacity 0.9s ease, transform 0.9s ease;
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .section-reveal.visible {

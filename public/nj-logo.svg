@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%" fill="none">
+  <defs>
+    <!-- Background disc gradient -->
+    <radialGradient id="discGlow" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+      <stop offset="70%" stop-color="#ffffff" />
+      <stop offset="92%" stop-color="#f5eefb" />
+      <stop offset="100%" stop-color="#e8d5f5" />
+    </radialGradient>
+
+    <!-- Gold Gradients -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7e7a9" />
+      <stop offset="45%" stop-color="#d4af37" />
+      <stop offset="100%" stop-color="#aa801e" />
+    </linearGradient>
+
+    <linearGradient id="goldCrown" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#b88d22" />
+      <stop offset="50%" stop-color="#e8ca65" />
+      <stop offset="100%" stop-color="#fdf3c6" />
+    </linearGradient>
+
+    <!-- Royal Purple Gradient -->
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5a185c" />
+      <stop offset="50%" stop-color="#401044" />
+      <stop offset="100%" stop-color="#2a072d" />
+    </linearGradient>
+
+    <!-- Subtle Drop Shadow -->
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#3d1045" flood-opacity="0.15" />
+    </filter>
+  </defs>
+
+  <!-- Circular background emblem -->
+  <circle cx="250" cy="250" r="236" fill="url(#discGlow)" stroke="#f0e2fa" stroke-width="2" />
+
+  <g filter="url(#softShadow)">
+    <!-- 5-Point Golden Crown above shield -->
+    <g transform="translate(250, 82)">
+      <!-- Crown Base Arched Band -->
+      <path d="M -48 0 C -25 5, 25 5, 48 0 C 42 -7, -42 -7, -48 0 Z" fill="url(#goldCrown)" />
+      
+      <!-- Crown Spikes and Arches -->
+      <path d="M -48 -1 
+               L -44 -38 
+               L -22 -16 
+               L 0 -50 
+               L 22 -16 
+               L 44 -38 
+               L 48 -1 
+               C 25 4, -25 4, -48 -1 Z" 
+            fill="url(#goldCrown)" />
+      
+      <!-- Crown Jewel Dots -->
+      <circle cx="-44" cy="-40" r="4.2" fill="url(#goldGrad)" />
+      <circle cx="-22" cy="-17" r="3.2" fill="url(#goldGrad)" />
+      <circle cx="0" cy="-53" r="5.2" fill="url(#goldGrad)" />
+      <circle cx="22" cy="-17" r="3.2" fill="url(#goldGrad)" />
+      <circle cx="44" cy="-40" r="4.2" fill="url(#goldGrad)" />
+    </g>
+
+    <!-- Shield Outer Purple Border -->
+    <path d="M 120 190 
+             L 250 120 
+             L 380 190 
+             C 378 300, 310 395, 250 435 
+             C 190 395, 122 300, 120 190 Z" 
+          fill="none" 
+          stroke="url(#purpleGrad)" 
+          stroke-width="14" 
+          stroke-linejoin="round" />
+
+    <!-- Shield Inner Gold Border -->
+    <path d="M 134 195 
+             L 250 133 
+             L 366 195 
+             C 364 294, 304 380, 250 417 
+             C 196 380, 136 294, 134 195 Z" 
+          fill="none" 
+          stroke="url(#goldGrad)" 
+          stroke-width="3.5" 
+          stroke-linejoin="round" />
+
+    <!-- Diamond Facet Icon inside Top Shield -->
+    <g transform="translate(250, 168)">
+      <!-- Diamond Outer Shape -->
+      <path d="M -21 0 L -12 -14 L 12 -14 L 21 0 L 0 22 Z" 
+            fill="none" 
+            stroke="url(#purpleGrad)" 
+            stroke-width="2.6" 
+            stroke-linejoin="round" />
+      <!-- Table facet -->
+      <line x1="-12" y1="-14" x2="-6" y2="0" stroke="url(#purpleGrad)" stroke-width="2" />
+      <line x1="12" y1="-14" x2="6" y2="0" stroke="url(#purpleGrad)" stroke-width="2" />
+      <line x1="-21" y1="0" x2="21" y2="0" stroke="url(#purpleGrad)" stroke-width="2" />
+      <!-- Lower pavilion lines -->
+      <line x1="-6" y1="0" x2="0" y2="22" stroke="url(#purpleGrad)" stroke-width="2" />
+      <line x1="6" y1="0" x2="0" y2="22" stroke="url(#purpleGrad)" stroke-width="2" />
+    </g>
+
+    <!-- Center Monogram: "N" (Purple) and "J" (Gold) -->
+    <!-- Letter N -->
+    <path d="M 168 340 
+             L 218 340 
+             L 218 332 
+             L 198 332 
+             L 198 214 
+             L 216 214 
+             L 216 206 
+             L 168 206 
+             L 168 214 
+             L 184 214 
+             L 184 332 
+             L 168 332 Z
+             
+             M 190 220 
+             L 272 340 
+             L 292 340 
+             L 292 214 
+             L 308 214 
+             L 308 206 
+             L 262 206 
+             L 262 214 
+             L 276 214 
+             L 276 308 
+             L 205 206 
+             L 190 206 Z
+             
+             M 276 332 
+             L 292 332 
+             L 292 340 
+             L 276 340 Z"
+          fill="url(#purpleGrad)" />
+
+    <!-- Letter J (Interlocking in Gold) -->
+    <path d="M 222 206 
+             L 262 206 
+             C 260 216, 252 268, 250 286 
+             C 246 322, 238 344, 218 344 
+             C 202 344, 192 336, 190 326 
+             C 188 316, 196 308, 206 308 
+             C 214 308, 220 314, 222 320 
+             C 224 326, 228 328, 233 327 
+             C 242 324, 246 304, 248 282 
+             L 250 222 
+             L 222 222 Z"
+          fill="url(#goldGrad)" />
+
+    <!-- Bottom Fleur-de-lis / Trefoil Gold Ornament -->
+    <g transform="translate(250, 380)">
+      <!-- Center Leaf -->
+      <path d="M 0 -16 C -6 -7, -4 0, 0 8 C 4 0, 6 -7, 0 -16 Z" fill="url(#goldGrad)" />
+      <!-- Left Petal -->
+      <path d="M -2 0 C -12 -5, -16 2, -7 8 C -3 5, -1 3, -2 0 Z" fill="url(#goldGrad)" />
+      <!-- Right Petal -->
+      <path d="M 2 0 C 12 -5, 16 2, 7 8 C 3 5, 1 3, 2 0 Z" fill="url(#goldGrad)" />
+      <!-- Base Ring -->
+      <path d="M -8 8 C -4 11, 4 11, 8 8 L 5 12 C 2 13, -2 13, -5 12 Z" fill="url(#goldGrad)" />
+    </g>
+  </g>
+</svg>

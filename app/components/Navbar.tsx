@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import NJLogo from './NJLogo';
 
 const navLinks = ['Collections', 'Craftsmanship', 'About', 'Contact'];
 
@@ -8,42 +9,47 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener('scroll', onScroll);
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   return (
     <>
-      <nav className={`fixed top-0 left-0 right-0 z-[100] flex items-center justify-between px-6 md:px-12 py-6 transition-all duration-500 ${
-        scrolled
-          ? 'bg-bg/85 backdrop-blur-xl border-b border-gold/15'
-          : 'bg-transparent border-b border-transparent'
-      }`}>
-        {/* Logo */}
-        <div className="flex items-baseline gap-2">
-          <span className="font-serif text-[1.6rem] font-light tracking-[0.15em] text-gold uppercase">
-            DEMO
-          </span>
-          <span className="font-sans text-[0.55rem] tracking-[0.2em] text-cream-dim uppercase">
-            Website · Est 1990
-          </span>
-        </div>
+      <nav
+        className={`fixed top-0 left-0 right-0 z-[100] flex items-center justify-between px-6 md:px-12 py-4 md:py-5 transition-all duration-500 ${
+          scrolled
+            ? 'bg-[#0d0614]/85 backdrop-blur-xl border-b border-gold/20 shadow-[0_10px_30px_rgba(74,21,75,0.2)]'
+            : 'bg-gradient-to-b from-[#0d0614]/90 via-[#0d0614]/40 to-transparent border-b border-transparent'
+        }`}
+      >
+        {/* Brand Logo & Name */}
+        <a href="#" className="flex items-center gap-3.5 group no-underline">
+          <NJLogo size={46} variant="emblem" className="group-hover:scale-105 transition-transform duration-300 ring-1 ring-gold/40" />
+          <div className="flex flex-col">
+            <span className="font-serif text-[1.4rem] md:text-[1.6rem] font-medium tracking-[0.18em] text-cream group-hover:text-gold-light transition-colors duration-300 uppercase leading-none">
+              NJ <span className="font-light text-gold">JEWELLERS</span>
+            </span>
+            <span className="font-sans text-[0.52rem] tracking-[0.25em] text-cream-dim/80 uppercase mt-1">
+              Royal Gold &amp; Diamonds · Est 1990
+            </span>
+          </div>
+        </a>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-10">
-          {navLinks.map(link => (
+        <div className="hidden md:flex items-center gap-9">
+          {navLinks.map((link) => (
             <a
               key={link}
               href={`#${link.toLowerCase()}`}
-              className="font-sans text-[0.7rem] tracking-[0.18em] uppercase text-cream-dim hover:text-gold transition-colors duration-300 no-underline"
+              className="font-sans text-[0.68rem] tracking-[0.2em] uppercase text-cream-dim hover:text-gold-light transition-all duration-300 no-underline relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-gradient-to-r after:from-gold after:to-purple-glow hover:after:w-full after:transition-all after:duration-300"
             >
               {link}
             </a>
           ))}
           <a
             href="#contact"
-            className="font-sans text-[0.65rem] tracking-[0.15em] uppercase text-gold border border-gold px-5 py-2.5 no-underline hover:bg-gold hover:text-bg transition-all duration-300"
+            className="font-sans text-[0.65rem] tracking-[0.18em] uppercase text-gold-light border border-gold/60 bg-gradient-to-r from-purple-royal/40 to-purple-deep/60 px-5 py-2.5 no-underline hover:border-gold hover:from-gold hover:to-gold-light hover:text-bg hover:shadow-[0_0_25px_rgba(212,175,55,0.4)] transition-all duration-400 rounded-sm"
           >
             Book Consultation
           </a>
@@ -52,18 +58,20 @@ export default function Navbar() {
         {/* Hamburger */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden flex flex-col gap-[5px] p-1 bg-transparent border-0 cursor-pointer"
+          className="md:hidden flex flex-col gap-[5px] p-2 bg-transparent border-0 cursor-pointer z-[101]"
           aria-label="Toggle menu"
         >
-          {[0, 1, 2].map(i => (
+          {[0, 1, 2].map((i) => (
             <span
               key={i}
-              className="w-[22px] h-px bg-gold block transition-all duration-300"
+              className="w-[24px] h-[1.5px] bg-gold block transition-all duration-300"
               style={{
                 transform: menuOpen
-                  ? i === 0 ? 'rotate(45deg) translate(4px, 4px)'
-                  : i === 2 ? 'rotate(-45deg) translate(4px, -4px)'
-                  : ''
+                  ? i === 0
+                    ? 'rotate(45deg) translate(5px, 5px)'
+                    : i === 2
+                    ? 'rotate(-45deg) translate(5px, -5px)'
+                    : ''
                   : '',
                 opacity: menuOpen && i === 1 ? 0 : 1,
               }}
@@ -74,19 +82,31 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       <div
-        className="fixed inset-0 z-[90] flex flex-col items-center justify-center gap-10 bg-bg/97 transition-all duration-400"
+        className="fixed inset-0 z-[90] flex flex-col items-center justify-center gap-8 bg-[#0d0614]/98 backdrop-blur-2xl transition-all duration-500"
         style={{
           opacity: menuOpen ? 1 : 0,
           pointerEvents: menuOpen ? 'all' : 'none',
-          transform: menuOpen ? 'translateY(0)' : 'translateY(-20px)',
+          transform: menuOpen ? 'scale(1)' : 'scale(0.97)',
         }}
       >
-        {navLinks.map(link => (
+        <div className="mb-2 flex flex-col items-center gap-3">
+          <NJLogo size={70} variant="emblem" />
+          <span className="font-serif text-[1.8rem] tracking-[0.15em] text-cream uppercase">
+            NJ <span className="text-gold">JEWELLERS</span>
+          </span>
+          <span className="font-sans text-[0.6rem] tracking-[0.25em] text-cream-dim uppercase">
+            Est. 1990 · Hyderabad
+          </span>
+        </div>
+
+        <div className="w-12 h-px bg-gradient-to-r from-transparent via-gold to-transparent mb-2" />
+
+        {navLinks.map((link) => (
           <a
             key={link}
             href={`#${link.toLowerCase()}`}
             onClick={() => setMenuOpen(false)}
-            className="font-serif text-[2.5rem] font-light tracking-[0.1em] text-cream no-underline hover:text-gold transition-colors duration-300"
+            className="font-serif text-[2.2rem] font-light tracking-[0.12em] text-cream no-underline hover:text-gold transition-colors duration-300"
           >
             {link}
           </a>
@@ -94,7 +114,7 @@ export default function Navbar() {
         <a
           href="#contact"
           onClick={() => setMenuOpen(false)}
-          className="mt-4 font-sans text-[0.65rem] tracking-[0.2em] uppercase text-gold border border-gold px-8 py-3 no-underline"
+          className="mt-4 font-sans text-[0.68rem] tracking-[0.2em] uppercase text-gold bg-purple-royal/40 border border-gold px-9 py-3.5 no-underline hover:bg-gold hover:text-bg transition-all duration-300"
         >
           Book Consultation
         </a>
@@ -102,3 +122,4 @@ export default function Navbar() {
     </>
   );
 }
+

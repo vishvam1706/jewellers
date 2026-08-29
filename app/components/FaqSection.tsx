@@ -2,28 +2,56 @@
 import { useEffect, useRef, useState } from 'react';
 
 const faqs = [
-  { q: 'Is all your gold BIS hallmarked?',            a: 'Yes. Every gold piece we sell carries the BIS hallmark certifying its purity, along with a detailed invoice stating caratage and net weight. This is our promise — not just a compliance.' },
-  { q: 'Can I customise or make bespoke jewellery?',  a: "Absolutely. Bring a reference or a family heirloom and our karigars will sketch, quote and craft a bespoke piece around it. We'll keep you involved at every stage — from wax model to final polish." },
-  { q: 'What is your exchange or buyback policy?',    a: 'We buy back gold at the prevailing market rate on the day of exchange, with no deductions beyond standard wastage on the original purchase. Transparency is a cornerstone of how we work.' },
-  { q: 'Do you charge making charges on old gold exchange?', a: "No making charges apply to the gold value being exchanged — they're only levied on the new piece you choose to take home. What you bring in is always honoured in full." },
-  { q: 'Can I book a private consultation?',          a: "Yes, our Jubilee Hills showroom offers by-appointment consultations for bridal and bespoke orders. Call or write in to reserve a slot — we'd love to understand your vision before you arrive." },
+  {
+    q: 'Is all NJ Jewellers gold 100% BIS hallmarked?',
+    a: 'Yes, without exception. Every gold creation carries the official BIS hallmark certifying its purity (22K / 18K), along with a transparent tax invoice documenting net weight, gross weight, and karatage. Trust is our foundation.',
+  },
+  {
+    q: 'Can I customise bespoke bridal or heirloom jewellery?',
+    a: "Absolutely. Bring your reference photos, sketches, or family heirlooms. Our master karigars will create detailed 3D CAD sketches and wax models, keeping you involved from initial draft to the final royal polish.",
+  },
+  {
+    q: 'What is your exchange and buyback policy?',
+    a: 'We offer guaranteed buyback and exchange for all gold and diamond jewellery at prevailing live market rates, ensuring utmost transparency and maximum value for your fine jewellery investments.',
+  },
+  {
+    q: 'Are your diamonds certified by independent labs?',
+    a: 'All our solitaires and high-jewellery diamond pieces come accompanied by internationally recognized grading certificates from GIA (Gemological Institute of America) and IGI (International Gemological Institute).',
+  },
+  {
+    q: 'How do I schedule a private bridal consultation?',
+    a: "You can book a private consultation at our Hyderabad showroom through the 'Book Consultation' button or by reaching out to us directly. We provide dedicated stylists and private suites for bridal families.",
+  },
 ];
 
-function FaqItem({ q, a, isOpen, toggle }: { q: string; a: string; isOpen: boolean; toggle: () => void }) {
+function FaqItem({
+  q,
+  a,
+  isOpen,
+  toggle,
+}: {
+  q: string;
+  a: string;
+  isOpen: boolean;
+  toggle: () => void;
+}) {
   return (
-    <div className="border-b border-gold/12">
+    <div className="border-b border-gold/15 transition-colors duration-300">
       <button
         onClick={toggle}
-        className="w-full flex justify-between items-center py-7 bg-transparent border-0 cursor-pointer text-left gap-6"
+        className="w-full flex justify-between items-center py-7 bg-transparent border-0 cursor-pointer text-left gap-6 group"
       >
         <span
-          className="font-serif font-normal leading-[1.3] transition-colors duration-300"
-          style={{ fontSize: 'clamp(1rem,1.8vw,1.25rem)', color: isOpen ? 'var(--gold-light)' : 'var(--cream)' }}
+          className="font-serif font-normal leading-[1.3] transition-colors duration-300 group-hover:text-gold-light"
+          style={{
+            fontSize: 'clamp(1.05rem, 1.8vw, 1.3rem)',
+            color: isOpen ? '#f5e2a3' : '#f9f5ff',
+          }}
         >
           {q}
         </span>
         <span
-          className="text-gold text-[1.2rem] font-light shrink-0 block leading-none font-mono transition-transform duration-400"
+          className="text-gold text-[1.4rem] font-light shrink-0 block leading-none font-mono transition-transform duration-400"
           style={{ transform: isOpen ? 'rotate(45deg)' : 'rotate(0)' }}
         >
           +
@@ -32,9 +60,14 @@ function FaqItem({ q, a, isOpen, toggle }: { q: string; a: string; isOpen: boole
 
       <div
         className="overflow-hidden transition-all duration-500"
-        style={{ maxHeight: isOpen ? '300px' : '0', transitionTimingFunction: 'cubic-bezier(0.4,0,0.2,1)' }}
+        style={{
+          maxHeight: isOpen ? '320px' : '0',
+          transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
+        }}
       >
-        <p className="font-sans text-[0.88rem] leading-[1.85] text-cream-dim pb-7 max-w-[680px]">{a}</p>
+        <p className="font-sans text-[0.9rem] leading-[1.85] text-cream-dim pb-7 max-w-[700px]">
+          {a}
+        </p>
       </div>
     </div>
   );
@@ -48,29 +81,49 @@ export default function FaqSection() {
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.95) { el.classList.add('visible'); return; }
-    const observer = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) el.classList.add('visible');
-    }, { threshold: 0.1 });
+    if (rect.top < window.innerHeight * 0.95) {
+      el.classList.add('visible');
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) el.classList.add('visible');
+      },
+      { threshold: 0.1 }
+    );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
   return (
-    <section ref={ref} className="section-reveal max-w-[900px] mx-auto"
-      style={{ padding: 'clamp(80px,10vw,140px) clamp(1.5rem,6vw,6rem)' }}>
-      <div className="mb-16">
-        <p className="eyebrow mb-4">Answers</p>
-        <h2 className="font-serif font-light text-cream" style={{ fontSize: 'clamp(2.5rem,4vw,3.5rem)' }}>
-          Popular Questions
+    <section
+      ref={ref}
+      className="section-reveal max-w-[950px] mx-auto relative"
+      style={{ padding: 'clamp(80px,10vw,140px) clamp(1.5rem,6vw,6rem)' }}
+    >
+      <div className="mb-14">
+        <p className="eyebrow mb-3 text-gold">Clarity &amp; Confidence</p>
+        <h2
+          className="font-serif font-light text-cream"
+          style={{ fontSize: 'clamp(2.5rem,4vw,3.8rem)' }}
+        >
+          Frequently Asked <em className="italic shimmer-gold font-normal">Questions</em>
         </h2>
+        <div className="w-12 h-0.5 bg-gradient-to-r from-gold via-purple-glow to-transparent mt-5" />
       </div>
 
-      <div>
+      <div className="divide-y-0">
         {faqs.map((f, i) => (
-          <FaqItem key={i} q={f.q} a={f.a} isOpen={open === i} toggle={() => setOpen(open === i ? null : i)} />
+          <FaqItem
+            key={i}
+            q={f.q}
+            a={f.a}
+            isOpen={open === i}
+            toggle={() => setOpen(open === i ? null : i)}
+          />
         ))}
       </div>
     </section>
   );
 }
+
