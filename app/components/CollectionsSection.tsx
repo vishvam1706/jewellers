@@ -8,28 +8,28 @@ const collections = [
     title: 'Bridal Sets',
     desc: 'Handcrafted Kundan and Polki bridal harams designed for timeless royal celebrations.',
     img: '/collection-bridal.jpg',
-    accent: '#d4af37',
+    accent: '#b8860b',
   },
   {
     badge: 'Antique 22K Gold',
     title: 'Temple Jewellery',
     desc: 'Sacred temple-inspired masterpieces honouring centuries of royal Deccan goldsmithing.',
     img: '/collection-temple.jpg',
-    accent: '#e5b84c',
+    accent: '#c59b27',
   },
   {
     badge: 'Diamond · Platinum',
     title: 'Diamond Rings',
     desc: 'Certified solitaire diamonds and crown pavé settings for eternal milestones.',
     img: '/collection-diamond.jpg',
-    accent: '#c084fc',
+    accent: '#9333ea',
   },
   {
     badge: '18K & 22K Gold',
     title: 'Royal Necklaces',
     desc: 'Everyday grace and ceremonial luxury in hallmarked gold chains and pendants.',
     img: '/collection-chain.jpg',
-    accent: '#f5e2a3',
+    accent: '#d4af37',
   },
 ];
 
@@ -40,10 +40,10 @@ function CollectionCard({ c }: { c: (typeof collections)[0] }) {
     <div
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="relative overflow-hidden cursor-pointer rounded-sm min-h-[400px] border transition-all duration-500 group"
+      className="relative overflow-hidden cursor-pointer rounded-sm min-h-[400px] border transition-all duration-500 group shadow-md"
       style={{
-        borderColor: hovered ? `${c.accent}80` : 'rgba(212,175,55,0.15)',
-        boxShadow: hovered ? `0 15px 40px -10px ${c.accent}30` : 'none',
+        borderColor: hovered ? `${c.accent}` : 'rgba(212,175,55,0.3)',
+        boxShadow: hovered ? '0 20px 45px -10px rgba(74,21,75,0.2)' : '0 4px 20px rgba(0,0,0,0.06)',
       }}
     >
       {/* Photo */}
@@ -65,17 +65,17 @@ function CollectionCard({ c }: { c: (typeof collections)[0] }) {
         className="absolute inset-0 transition-opacity duration-500"
         style={{
           background:
-            'linear-gradient(to top, rgba(13,6,20,0.95) 0%, rgba(20,10,33,0.55) 50%, rgba(13,6,20,0.2) 100%)',
+            'linear-gradient(to top, rgba(26,6,35,0.92) 0%, rgba(26,6,35,0.45) 50%, rgba(255,255,255,0.05) 100%)',
         }}
       />
 
       {/* Badge */}
       <div
-        className="absolute top-6 left-6 z-10 font-sans text-[0.54rem] tracking-[0.22em] uppercase px-3.5 py-1.5 border backdrop-blur-md rounded-sm"
+        className="absolute top-6 left-6 z-10 font-sans text-[0.54rem] tracking-[0.22em] font-semibold uppercase px-3.5 py-1.5 border backdrop-blur-md rounded-sm"
         style={{
-          color: c.accent,
-          background: 'rgba(13,6,20,0.75)',
-          borderColor: `${c.accent}40`,
+          color: '#ffffff',
+          background: 'rgba(42,8,53,0.85)',
+          borderColor: 'rgba(212,175,55,0.6)',
         }}
       >
         {c.badge}
@@ -85,8 +85,8 @@ function CollectionCard({ c }: { c: (typeof collections)[0] }) {
       <div
         className="absolute top-4 right-4 w-[24px] h-[24px] z-10 transition-transform duration-300"
         style={{
-          borderTop: `1.5px solid ${c.accent}70`,
-          borderRight: `1.5px solid ${c.accent}70`,
+          borderTop: `2px solid ${c.accent}`,
+          borderRight: `2px solid ${c.accent}`,
           transform: hovered ? 'scale(1.15)' : 'scale(1)',
         }}
       />
@@ -100,7 +100,7 @@ function CollectionCard({ c }: { c: (typeof collections)[0] }) {
         }}
       >
         <h3
-          className="font-serif font-light leading-tight text-cream mb-2"
+          className="font-serif font-light leading-tight text-white mb-2"
           style={{
             fontSize: 'clamp(1.7rem, 2.5vw, 2.3rem)',
             transform: hovered ? 'translateY(-4px)' : 'translateY(0)',
@@ -110,7 +110,7 @@ function CollectionCard({ c }: { c: (typeof collections)[0] }) {
           {c.title}
         </h3>
         <p
-          className="font-sans text-[0.82rem] leading-[1.65] text-cream-dim max-w-[280px] mb-4"
+          className="font-sans text-[0.84rem] leading-[1.65] text-[#f0e6f6] max-w-[280px] mb-4"
           style={{
             opacity: hovered ? 1 : 0,
             transform: hovered ? 'translateY(0)' : 'translateY(8px)',
@@ -127,7 +127,7 @@ function CollectionCard({ c }: { c: (typeof collections)[0] }) {
             transition: 'opacity 0.35s ease 0.05s, transform 0.35s ease 0.05s',
           }}
         >
-          <span className="font-sans text-[0.62rem] tracking-[0.22em] uppercase text-gold-light">
+          <span className="font-sans text-[0.64rem] tracking-[0.22em] font-semibold uppercase text-gold-light">
             Explore Collection
           </span>
           <span className="text-gold-light text-base">→</span>
@@ -165,34 +165,28 @@ export default function CollectionsSection() {
     <section
       id="collections"
       ref={ref}
-      className="section-reveal relative overflow-hidden"
+      className="section-reveal relative overflow-hidden bg-white"
       style={{ padding: 'clamp(80px,10vw,140px) clamp(1.5rem,6vw,6rem)' }}
     >
-      {/* Subtle purple background halo */}
-      <div
-        className="absolute bottom-0 left-1/3 w-[600px] h-[600px] rounded-full pointer-events-none opacity-20"
-        style={{ background: 'radial-gradient(circle, rgba(107,33,168,0.35) 0%, transparent 70%)' }}
-      />
-
       {/* Header */}
       <div className="mb-14 relative z-10">
-        <p className="eyebrow mb-4 text-gold">The NJ Maison</p>
+        <p className="eyebrow mb-4 text-[#8c6510]">The NJ Maison</p>
         <div className="flex items-end justify-between flex-wrap gap-4">
           <h2
-            className="font-serif font-light leading-[1.05] text-cream"
+            className="font-serif font-light leading-[1.05] text-[#2a0835]"
             style={{ fontSize: 'clamp(2.5rem,5vw,4.5rem)' }}
           >
             Our Royal <em className="italic shimmer-gold font-normal">Collections</em>
           </h2>
-          <p className="font-sans text-[0.88rem] text-cream-dim max-w-[360px] leading-[1.7]">
+          <p className="font-sans text-[0.9rem] text-[#5a4860] max-w-[360px] leading-[1.7]">
             Timeless masterworks for every milestone — crafted with imperial purity, made to last generations.
           </p>
         </div>
-        <div className="w-14 h-0.5 bg-gradient-to-r from-gold via-purple-glow to-transparent mt-6" />
+        <div className="w-14 h-0.5 bg-gradient-to-r from-gold via-purple-royal to-transparent mt-6" />
       </div>
 
       {/* 2×2 Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 relative z-10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 relative z-10">
         {collections.map((c, i) => (
           <CollectionCard key={i} c={c} />
         ))}
@@ -200,4 +194,5 @@ export default function CollectionsSection() {
     </section>
   );
 }
+
 

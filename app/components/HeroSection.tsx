@@ -7,7 +7,7 @@ export default function HeroSection() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
 
-  // Gold and Amethyst Diamond Dust particle animation
+  // Gold and Royal Purple Particle Dust Animation (Optimized for White Theme)
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -35,22 +35,22 @@ export default function HeroSection() {
     window.addEventListener('resize', resize);
 
     const colors = [
-      '212,175,55',   // Royal Gold
-      '245,226,163',  // Champagne Gold
-      '192,132,252',  // Amethyst Glow
-      '168,85,247',   // Royal Purple
-      '255,255,255',  // Pure Diamond
+      '184,134,11',   // Rich Imperial Gold
+      '212,175,55',   // Warm Gold
+      '74,21,75',     // Royal Purple
+      '126,34,206',   // Amethyst
+      '140,101,16',   // Deep Gold
     ];
 
-    for (let i = 0; i < 140; i++) {
+    for (let i = 0; i < 110; i++) {
       const color = colors[Math.floor(Math.random() * colors.length)];
       particles.push({
         x: Math.random() * window.innerWidth,
         y: Math.random() * window.innerHeight,
         vx: (Math.random() - 0.5) * 0.35,
         vy: -Math.random() * 0.45 - 0.1,
-        size: Math.random() * 2.2 + 0.6,
-        opacity: Math.random() * 0.65 + 0.15,
+        size: Math.random() * 2 + 0.6,
+        opacity: Math.random() * 0.5 + 0.15,
         life: Math.random() * 200,
         maxLife: 200 + Math.random() * 200,
         color,
@@ -76,8 +76,8 @@ export default function HeroSection() {
             y: canvas.height + 10,
             vx: (Math.random() - 0.5) * 0.35,
             vy: -Math.random() * 0.45 - 0.1,
-            size: Math.random() * 2.2 + 0.6,
-            opacity: Math.random() * 0.65 + 0.15,
+            size: Math.random() * 2 + 0.6,
+            opacity: Math.random() * 0.5 + 0.15,
             life: 0,
             maxLife: 200 + Math.random() * 200,
             color: colors[Math.floor(Math.random() * colors.length)],
@@ -110,7 +110,7 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section className="relative w-full h-screen min-h-[700px] flex items-center justify-center overflow-hidden bg-bg">
+    <section className="relative w-full h-screen min-h-[700px] flex items-center justify-center overflow-hidden bg-white">
       {/* Background photo */}
       <Image
         src="/hero-ring.jpg"
@@ -119,29 +119,29 @@ export default function HeroSection() {
         style={{ objectFit: 'cover', objectPosition: 'center 40%' }}
         priority
         sizes="100vw"
-        className="opacity-40 scale-105 transition-transform duration-[10000ms]"
+        className="opacity-20 scale-105 transition-transform duration-[10000ms]"
       />
 
-      {/* Royal Purple & Dark Gradient Overlays */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0d0614]/90 via-[#180a24]/70 to-[#0d0614]/95" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-purple-royal/25 via-transparent to-transparent pointer-events-none" />
+      {/* Pristine White & Warm Ivory Gradient Overlays */}
+      <div className="absolute inset-0 bg-gradient-to-b from-white/95 via-white/75 to-white/98" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-gold/10 via-transparent to-transparent pointer-events-none" />
 
-      {/* Gold & Amethyst Dust Canvas */}
+      {/* Gold & Purple Dust Canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none z-0" />
 
-      {/* Decorative Royal Aura Glow */}
+      {/* Decorative Aura Glow */}
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] rounded-full pointer-events-none opacity-60"
-        style={{ background: 'radial-gradient(circle, rgba(107,33,168,0.22) 0%, rgba(212,175,55,0.08) 45%, transparent 70%)' }}
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] rounded-full pointer-events-none opacity-50"
+        style={{ background: 'radial-gradient(circle, rgba(212,175,55,0.12) 0%, rgba(147,51,234,0.06) 45%, transparent 70%)' }}
       />
 
       {/* Decorative Rotating Ring Outline */}
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] rounded-full border border-gold/20 pointer-events-none shadow-[0_0_50px_rgba(107,33,168,0.3)]"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] rounded-full border border-gold/25 pointer-events-none shadow-[0_0_40px_rgba(212,175,55,0.15)]"
         style={{ animation: 'spin 40s linear infinite' }}
       />
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[480px] rounded-full border border-purple-glow/15 pointer-events-none border-dashed"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[480px] rounded-full border border-purple-royal/15 pointer-events-none border-dashed"
         style={{ animation: 'spin-reverse 60s linear infinite' }}
       />
       <style>{`
@@ -153,17 +153,17 @@ export default function HeroSection() {
       <div ref={textRef} className="relative z-10 text-center px-6 max-w-[960px] pt-16">
         {/* Crest Motif */}
         <div className="hero-reveal mb-6 flex items-center justify-center gap-3">
-          <div className="w-12 h-px bg-gradient-to-r from-transparent to-gold/60" />
-          <NJLogo size={58} variant="emblem" className="ring-2 ring-gold/40 shadow-[0_0_30px_rgba(212,175,55,0.35)]" />
-          <div className="w-12 h-px bg-gradient-to-l from-transparent to-gold/60" />
+          <div className="w-12 h-px bg-gradient-to-r from-transparent to-gold/70" />
+          <NJLogo size={60} variant="emblem" className="ring-2 ring-gold/40 shadow-[0_6px_25px_rgba(74,21,75,0.12)]" />
+          <div className="w-12 h-px bg-gradient-to-l from-transparent to-gold/70" />
         </div>
 
-        <p className="hero-reveal eyebrow mb-5 text-gold-light tracking-[0.3em]">
+        <p className="hero-reveal eyebrow mb-5 text-[#8c6510] tracking-[0.3em]">
           Royal Gold &amp; Diamond House · Hyderabad
         </p>
 
         <h1
-          className="hero-reveal font-serif font-light leading-[1.08] text-cream mb-6 tracking-[-0.01em]"
+          className="hero-reveal font-serif font-light leading-[1.08] text-[#2a0835] mb-6 tracking-[-0.01em]"
           style={{ fontSize: 'clamp(3.2rem, 8vw, 7.2rem)' }}
         >
           A Royal Legacy<br />
@@ -172,22 +172,21 @@ export default function HeroSection() {
         </h1>
 
         <p
-          className="hero-reveal font-sans text-cream-dim tracking-[0.1em] mb-10 max-w-[580px] mx-auto"
-          style={{ fontSize: 'clamp(0.9rem, 1.6vw, 1.05rem)' }}
+          className="hero-reveal font-sans text-[#5a4860] tracking-[0.08em] mb-10 max-w-[580px] mx-auto text-[0.95rem] md:text-[1.05rem]"
         >
-          Mastercrafted heritage jewellery, bridal harams, and certified diamonds — worn with pride for generations.
+          Mastercrafted heritage jewellery, royal bridal harams, and certified diamonds — worn with pride for generations.
         </p>
 
         <div className="hero-reveal flex items-center justify-center gap-6 flex-wrap">
           <a
             href="#collections"
-            className="inline-flex items-center gap-3 font-sans text-[0.68rem] tracking-[0.22em] uppercase text-bg bg-gradient-to-r from-gold-light via-gold to-[#b38820] font-semibold px-8 py-3.5 no-underline hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] hover:scale-105 transition-all duration-300 rounded-sm"
+            className="inline-flex items-center gap-3 font-sans text-[0.68rem] tracking-[0.22em] uppercase text-[#2a0835] bg-gradient-to-r from-gold-light via-gold to-[#a17714] font-semibold px-8 py-3.5 no-underline hover:shadow-[0_8px_30px_rgba(212,175,55,0.4)] hover:scale-105 transition-all duration-300 rounded-sm"
           >
             Explore Collections <span className="text-base leading-none">→</span>
           </a>
           <a
             href="#about"
-            className="inline-flex items-center gap-2 font-sans text-[0.68rem] tracking-[0.2em] uppercase text-cream-dim hover:text-gold-light no-underline border border-gold/30 hover:border-gold px-7 py-3.5 bg-purple-royal/20 backdrop-blur-sm transition-all duration-300 rounded-sm"
+            className="inline-flex items-center gap-2 font-sans text-[0.68rem] tracking-[0.2em] font-medium uppercase text-purple-royal hover:text-purple-royal/80 no-underline border border-purple-royal/30 hover:border-purple-royal px-7 py-3.5 bg-purple-soft/60 hover:bg-purple-soft backdrop-blur-sm transition-all duration-300 rounded-sm"
           >
             The Maison Story
           </a>
@@ -196,13 +195,14 @@ export default function HeroSection() {
 
       {/* Scroll indicator */}
       <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10">
-        <span className="font-sans text-[0.52rem] tracking-[0.3em] uppercase text-cream-dim/70">Scroll</span>
+        <span className="font-sans text-[0.52rem] tracking-[0.3em] uppercase text-[#8c7a96]">Scroll</span>
         <div
-          className="w-px h-10 bg-gradient-to-b from-gold via-purple-glow to-transparent"
+          className="w-px h-10 bg-gradient-to-b from-gold via-purple-royal to-transparent"
           style={{ animation: 'pulse-line 2s ease infinite' }}
         />
       </div>
     </section>
   );
 }
+
 

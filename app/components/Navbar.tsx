@@ -19,18 +19,18 @@ export default function Navbar() {
       <nav
         className={`fixed top-0 left-0 right-0 z-[100] flex items-center justify-between px-6 md:px-12 py-4 md:py-5 transition-all duration-500 ${
           scrolled
-            ? 'bg-[#0d0614]/85 backdrop-blur-xl border-b border-gold/20 shadow-[0_10px_30px_rgba(74,21,75,0.2)]'
-            : 'bg-gradient-to-b from-[#0d0614]/90 via-[#0d0614]/40 to-transparent border-b border-transparent'
+            ? 'bg-white/92 backdrop-blur-xl border-b border-gold/25 shadow-[0_6px_30px_rgba(74,21,75,0.07)]'
+            : 'bg-gradient-to-b from-white/95 via-white/80 to-transparent border-b border-transparent'
         }`}
       >
         {/* Brand Logo & Name */}
         <a href="#" className="flex items-center gap-3.5 group no-underline">
-          <NJLogo size={46} variant="emblem" className="group-hover:scale-105 transition-transform duration-300 ring-1 ring-gold/40" />
+          <NJLogo size={48} variant="emblem" className="group-hover:scale-105 transition-transform duration-300 ring-1 ring-gold/40 shadow-sm" />
           <div className="flex flex-col">
-            <span className="font-serif text-[1.4rem] md:text-[1.6rem] font-medium tracking-[0.18em] text-cream group-hover:text-gold-light transition-colors duration-300 uppercase leading-none">
+            <span className="font-serif text-[1.4rem] md:text-[1.6rem] font-medium tracking-[0.18em] text-[#2a0835] group-hover:text-purple-royal transition-colors duration-300 uppercase leading-none">
               NJ <span className="font-light text-gold">JEWELLERS</span>
             </span>
-            <span className="font-sans text-[0.52rem] tracking-[0.25em] text-cream-dim/80 uppercase mt-1">
+            <span className="font-sans text-[0.52rem] tracking-[0.25em] text-[#6b5576] font-medium uppercase mt-1">
               Royal Gold &amp; Diamonds · Est 1990
             </span>
           </div>
@@ -42,14 +42,14 @@ export default function Navbar() {
             <a
               key={link}
               href={`#${link.toLowerCase()}`}
-              className="font-sans text-[0.68rem] tracking-[0.2em] uppercase text-cream-dim hover:text-gold-light transition-all duration-300 no-underline relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-gradient-to-r after:from-gold after:to-purple-glow hover:after:w-full after:transition-all after:duration-300"
+              className="font-sans text-[0.68rem] tracking-[0.2em] font-medium uppercase text-[#5a4860] hover:text-purple-royal transition-all duration-300 no-underline relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-gradient-to-r after:from-gold after:to-purple-glow hover:after:w-full after:transition-all after:duration-300"
             >
               {link}
             </a>
           ))}
           <a
             href="#contact"
-            className="font-sans text-[0.65rem] tracking-[0.18em] uppercase text-gold-light border border-gold/60 bg-gradient-to-r from-purple-royal/40 to-purple-deep/60 px-5 py-2.5 no-underline hover:border-gold hover:from-gold hover:to-gold-light hover:text-bg hover:shadow-[0_0_25px_rgba(212,175,55,0.4)] transition-all duration-400 rounded-sm"
+            className="font-sans text-[0.65rem] tracking-[0.18em] font-semibold uppercase text-white bg-purple-royal border border-gold/60 px-5 py-2.5 no-underline hover:border-gold hover:bg-gradient-to-r hover:from-gold hover:to-gold-light hover:text-[#2a0835] hover:shadow-[0_4px_20px_rgba(212,175,55,0.4)] transition-all duration-400 rounded-sm"
           >
             Book Consultation
           </a>
@@ -64,7 +64,7 @@ export default function Navbar() {
           {[0, 1, 2].map((i) => (
             <span
               key={i}
-              className="w-[24px] h-[1.5px] bg-gold block transition-all duration-300"
+              className="w-[24px] h-[1.5px] bg-[#2a0835] block transition-all duration-300"
               style={{
                 transform: menuOpen
                   ? i === 0
@@ -82,7 +82,7 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       <div
-        className="fixed inset-0 z-[90] flex flex-col items-center justify-center gap-8 bg-[#0d0614]/98 backdrop-blur-2xl transition-all duration-500"
+        className="fixed inset-0 z-[90] flex flex-col items-center justify-center gap-8 bg-white/98 backdrop-blur-2xl transition-all duration-500"
         style={{
           opacity: menuOpen ? 1 : 0,
           pointerEvents: menuOpen ? 'all' : 'none',
@@ -91,10 +91,10 @@ export default function Navbar() {
       >
         <div className="mb-2 flex flex-col items-center gap-3">
           <NJLogo size={70} variant="emblem" />
-          <span className="font-serif text-[1.8rem] tracking-[0.15em] text-cream uppercase">
+          <span className="font-serif text-[1.8rem] tracking-[0.15em] text-[#2a0835] uppercase">
             NJ <span className="text-gold">JEWELLERS</span>
           </span>
-          <span className="font-sans text-[0.6rem] tracking-[0.25em] text-cream-dim uppercase">
+          <span className="font-sans text-[0.6rem] tracking-[0.25em] text-[#6b5576] font-medium uppercase">
             Est. 1990 · Hyderabad
           </span>
         </div>
@@ -106,7 +106,7 @@ export default function Navbar() {
             key={link}
             href={`#${link.toLowerCase()}`}
             onClick={() => setMenuOpen(false)}
-            className="font-serif text-[2.2rem] font-light tracking-[0.12em] text-cream no-underline hover:text-gold transition-colors duration-300"
+            className="font-serif text-[2.2rem] font-light tracking-[0.12em] text-[#2a0835] no-underline hover:text-purple-royal transition-colors duration-300"
           >
             {link}
           </a>
@@ -114,7 +114,7 @@ export default function Navbar() {
         <a
           href="#contact"
           onClick={() => setMenuOpen(false)}
-          className="mt-4 font-sans text-[0.68rem] tracking-[0.2em] uppercase text-gold bg-purple-royal/40 border border-gold px-9 py-3.5 no-underline hover:bg-gold hover:text-bg transition-all duration-300"
+          className="mt-4 font-sans text-[0.68rem] tracking-[0.2em] uppercase text-white bg-purple-royal border border-gold px-9 py-3.5 no-underline hover:bg-gold hover:text-[#2a0835] transition-all duration-300 rounded-sm"
         >
           Book Consultation
         </a>
@@ -122,4 +122,5 @@ export default function Navbar() {
     </>
   );
 }
+
 

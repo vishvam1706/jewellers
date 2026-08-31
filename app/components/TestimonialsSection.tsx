@@ -44,20 +44,20 @@ export default function TestimonialsSection() {
 
   return (
     <section
-      className="relative overflow-hidden bg-[#150a22] border-t border-gold/15"
+      className="relative overflow-hidden bg-[#faf6f0] border-t border-gold/25"
       style={{ padding: 'clamp(80px,10vw,140px) clamp(1.5rem,6vw,6rem)' }}
     >
-      {/* Royal Purple BG glow */}
+      {/* Subtle BG glow */}
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] rounded-full pointer-events-none opacity-25"
-        style={{ background: 'radial-gradient(ellipse, rgba(168,85,247,0.3) 0%, rgba(212,175,55,0.1) 40%, transparent 70%)' }}
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] rounded-full pointer-events-none opacity-20"
+        style={{ background: 'radial-gradient(ellipse, rgba(212,175,55,0.2) 0%, transparent 70%)' }}
       />
 
       <div className="max-w-[850px] mx-auto text-center relative z-10">
-        <p className="eyebrow mb-8 text-gold">Patron Stories</p>
+        <p className="eyebrow mb-8 text-[#8c6510]">Patron Stories</p>
 
         {/* Large quote mark */}
-        <div className="font-serif text-[7rem] md:text-[9rem] leading-[0.3] text-gold/20 mb-6 select-none font-light">
+        <div className="font-serif text-[7rem] md:text-[9rem] leading-[0.3] text-gold/30 mb-6 select-none font-light">
           “
         </div>
 
@@ -66,22 +66,22 @@ export default function TestimonialsSection() {
           style={{ opacity: fading ? 0 : 1, transform: fading ? 'translateY(10px)' : 'translateY(0)' }}
         >
           <h2
-            className="font-serif font-normal italic text-cream leading-[1.3] mb-6"
+            className="font-serif font-normal italic text-[#2a0835] leading-[1.3] mb-6"
             style={{ fontSize: 'clamp(1.7rem,3vw,2.6rem)' }}
           >
             &ldquo;{t.quote}&rdquo;
           </h2>
-          <p className="font-sans text-[0.92rem] leading-[1.85] text-cream-dim max-w-[600px] mx-auto mb-10">
+          <p className="font-sans text-[0.94rem] leading-[1.9] text-[#5a4860] max-w-[620px] mx-auto mb-10">
             {t.body}
           </p>
 
           <div className="flex items-center justify-center gap-4">
-            <div className="w-10 h-10 rounded-full bg-purple-royal/40 border border-gold/30 flex items-center justify-center text-lg shadow-[0_0_15px_rgba(212,175,55,0.2)]">
+            <div className="w-11 h-11 rounded-full bg-white border border-gold/40 flex items-center justify-center text-lg shadow-sm">
               {t.emoji}
             </div>
             <div className="text-left">
-              <div className="font-serif text-lg font-medium text-cream">{t.name}</div>
-              <div className="font-sans text-[0.62rem] tracking-[0.18em] uppercase text-gold-light">{t.city}</div>
+              <div className="font-serif text-lg font-medium text-[#2a0835]">{t.name}</div>
+              <div className="font-sans text-[0.62rem] tracking-[0.18em] uppercase font-semibold text-[#8c6510]">{t.city}</div>
             </div>
           </div>
         </div>
@@ -103,8 +103,8 @@ export default function TestimonialsSection() {
                 width: i === active ? '28px' : '7px',
                 background:
                   i === active
-                    ? 'linear-gradient(90deg, #d4af37, #f5e2a3)'
-                    : 'rgba(212,175,55,0.25)',
+                    ? 'linear-gradient(90deg, #8c6510, #b8860b)'
+                    : 'rgba(184,134,11,0.25)',
               }}
             />
           ))}
@@ -113,4 +113,5 @@ export default function TestimonialsSection() {
     </section>
   );
 }
+
 

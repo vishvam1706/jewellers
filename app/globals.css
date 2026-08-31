@@ -1,24 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
-/* ── Tailwind v4 Design Tokens ─────────────────────────────────── */
+/* ── Tailwind v4 Design Tokens (White Luxury Theme) ───────────── */
 @theme {
-  --color-gold: #d4af37;
-  --color-gold-light: #f5e2a3;
-  --color-gold-dark: #9e7d23;
+  --color-gold: #b8860b;
+  --color-gold-light: #e5c158;
+  --color-gold-dark: #8c6510;
   
   --color-purple: #6b21a8;
   --color-purple-deep: #2d0b38;
   --color-purple-royal: #4a154b;
-  --color-purple-glow: #a855f7;
-  --color-purple-light: #c084fc;
+  --color-purple-glow: #9333ea;
+  --color-purple-light: #7e22ce;
+  --color-purple-soft: #f5edfc;
 
-  --color-bg: #0d0614;
-  --color-bg2: #150a21;
-  --color-bg3: #1e0d2e;
-  --color-cream: #f9f5ff;
-  --color-cream-dim: #c5b8d4;
-  --color-stone: #281438;
+  --color-bg: #ffffff;
+  --color-bg2: #faf6f0;
+  --color-bg3: #f4ece1;
+  --color-cream: #2a0835;
+  --color-cream-dim: #5a4860;
+  --color-stone: #f3e8ff;
   --color-site-white: #ffffff;
 
   --font-serif: 'Cormorant Garamond', serif;
@@ -27,20 +28,21 @@
 
 /* ── CSS Custom Properties (kept for inline style refs) ─────────── */
 :root {
-  --gold: #d4af37;
-  --gold-light: #f5e2a3;
-  --gold-dark: #9e7d23;
+  --gold: #b8860b;
+  --gold-light: #e5c158;
+  --gold-dark: #8c6510;
   --purple: #6b21a8;
   --purple-deep: #2d0b38;
   --purple-royal: #4a154b;
-  --purple-glow: #a855f7;
-  --purple-light: #c084fc;
-  --bg: #0d0614;
-  --bg-2: #150a21;
-  --bg-3: #1e0d2e;
-  --cream: #f9f5ff;
-  --cream-dim: #c5b8d4;
-  --stone: #281438;
+  --purple-glow: #9333ea;
+  --purple-light: #7e22ce;
+  --purple-soft: #f5edfc;
+  --bg: #ffffff;
+  --bg-2: #faf6f0;
+  --bg-3: #f4ece1;
+  --cream: #2a0835;
+  --cream-dim: #5a4860;
+  --stone: #f3e8ff;
   --white: #ffffff;
 }
 
@@ -50,7 +52,7 @@ html {
 
 body {
   background: var(--bg);
-  color: var(--cream);
+  color: var(--cream-dim);
   font-family: 'DM Sans', sans-serif;
   overflow-x: hidden;
 }
@@ -61,34 +63,35 @@ h3,
 h4 {
   font-family: 'Cormorant Garamond', serif;
   font-weight: 400;
+  color: var(--cream);
 }
 
 ::selection {
   background: #4a154b;
-  color: #f5e2a3;
+  color: #ffffff;
 }
 
 ::-webkit-scrollbar {
-  width: 5px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0d0614;
+  background: #faf6f0;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #9e7d23, #4a154b);
+  background: linear-gradient(to bottom, #b8860b, #4a154b);
   border-radius: 3px;
 }
 
 /* ── Reusable component classes ─────────────────────────────────── */
 .eyebrow {
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.62rem;
-  font-weight: 500;
+  font-size: 0.64rem;
+  font-weight: 600;
   letter-spacing: 0.25em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--gold-dark);
 }
 
 @keyframes shimmer {
@@ -102,7 +105,7 @@ h4 {
 }
 
 .shimmer-text {
-  background: linear-gradient(90deg, #d4af37 0%, #f5e2a3 25%, #c084fc 50%, #f5e2a3 75%, #d4af37 100%);
+  background: linear-gradient(90deg, #8c6510 0%, #4a154b 30%, #b8860b 60%, #4a154b 85%, #8c6510 100%);
   background-size: 250% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -111,7 +114,7 @@ h4 {
 }
 
 .shimmer-gold {
-  background: linear-gradient(90deg, var(--gold-dark) 0%, var(--gold-light) 40%, var(--gold-dark) 60%, var(--gold) 100%);
+  background: linear-gradient(90deg, #8c6510 0%, #d4af37 40%, #8c6510 60%, #b8860b 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -122,7 +125,7 @@ h4 {
 @keyframes pulse-line {
   0%,
   100% {
-    opacity: 0.3;
+    opacity: 0.35;
   }
 
   50% {
