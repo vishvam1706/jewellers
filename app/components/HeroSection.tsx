@@ -1,208 +1,137 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import NJLogo from './NJLogo';
+import AppointmentModal from './AppointmentModal';
+import { CrownIcon, HallmarkIcon, CertificateIcon, SparkleIcon } from './Icons';
 
 export default function HeroSection() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const textRef = useRef<HTMLDivElement>(null);
-
-  // Gold and Royal Purple Particle Dust Animation (Optimized for White Theme)
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let animId: number;
-    const particles: {
-      x: number;
-      y: number;
-      vx: number;
-      vy: number;
-      size: number;
-      opacity: number;
-      life: number;
-      maxLife: number;
-      color: string;
-    }[] = [];
-
-    const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
-    resize();
-    window.addEventListener('resize', resize);
-
-    const colors = [
-      '184,134,11',   // Rich Imperial Gold
-      '212,175,55',   // Warm Gold
-      '74,21,75',     // Royal Purple
-      '126,34,206',   // Amethyst
-      '140,101,16',   // Deep Gold
-    ];
-
-    for (let i = 0; i < 110; i++) {
-      const color = colors[Math.floor(Math.random() * colors.length)];
-      particles.push({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: -Math.random() * 0.45 - 0.1,
-        size: Math.random() * 2 + 0.6,
-        opacity: Math.random() * 0.5 + 0.15,
-        life: Math.random() * 200,
-        maxLife: 200 + Math.random() * 200,
-        color,
-      });
-    }
-
-    const animate = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach((p, i) => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.life++;
-        const fade =
-          p.life < 30 ? p.life / 30 : p.life > p.maxLife - 30 ? (p.maxLife - p.life) / 30 : 1;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${p.color},${p.opacity * fade})`;
-        ctx.fill();
-
-        if (p.life >= p.maxLife) {
-          particles[i] = {
-            x: Math.random() * canvas.width,
-            y: canvas.height + 10,
-            vx: (Math.random() - 0.5) * 0.35,
-            vy: -Math.random() * 0.45 - 0.1,
-            size: Math.random() * 2 + 0.6,
-            opacity: Math.random() * 0.5 + 0.15,
-            life: 0,
-            maxLife: 200 + Math.random() * 200,
-            color: colors[Math.floor(Math.random() * colors.length)],
-          };
-        }
-      });
-      animId = requestAnimationFrame(animate);
-    };
-    animate();
-    return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener('resize', resize);
-    };
-  }, []);
-
-  // Text entrance
-  useEffect(() => {
-    const el = textRef.current;
-    if (!el) return;
-    const items = el.querySelectorAll('.hero-reveal');
-    items.forEach((item, i) => {
-      (item as HTMLElement).style.opacity = '0';
-      (item as HTMLElement).style.transform = 'translateY(30px)';
-      setTimeout(() => {
-        (item as HTMLElement).style.transition = 'opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1)';
-        (item as HTMLElement).style.opacity = '1';
-        (item as HTMLElement).style.transform = 'translateY(0)';
-      }, 300 + i * 180);
-    });
-  }, []);
+  const [appointmentOpen, setAppointmentOpen] = useState(false);
 
   return (
-    <section className="relative w-full h-screen min-h-[700px] flex items-center justify-center overflow-hidden bg-white">
-      {/* Background photo */}
-      <Image
-        src="/hero-ring.jpg"
-        alt="NJ Jewellers fine gold and diamond bridal jewellery"
-        fill
-        style={{ objectFit: 'cover', objectPosition: 'center 40%' }}
-        priority
-        sizes="100vw"
-        className="opacity-20 scale-105 transition-transform duration-[10000ms]"
-      />
-
-      {/* Pristine White & Warm Ivory Gradient Overlays */}
-      <div className="absolute inset-0 bg-gradient-to-b from-white/95 via-white/75 to-white/98" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-gold/10 via-transparent to-transparent pointer-events-none" />
-
-      {/* Gold & Purple Dust Canvas */}
-      <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none z-0" />
-
-      {/* Decorative Aura Glow */}
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] rounded-full pointer-events-none opacity-50"
-        style={{ background: 'radial-gradient(circle, rgba(212,175,55,0.12) 0%, rgba(147,51,234,0.06) 45%, transparent 70%)' }}
-      />
-
-      {/* Decorative Rotating Ring Outline */}
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] rounded-full border border-gold/25 pointer-events-none shadow-[0_0_40px_rgba(212,175,55,0.15)]"
-        style={{ animation: 'spin 40s linear infinite' }}
-      />
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[480px] rounded-full border border-purple-royal/15 pointer-events-none border-dashed"
-        style={{ animation: 'spin-reverse 60s linear infinite' }}
-      />
-      <style>{`
-        @keyframes spin { from { transform: translate(-50%,-50%) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(360deg); } }
-        @keyframes spin-reverse { from { transform: translate(-50%,-50%) rotate(360deg); } to { transform: translate(-50%,-50%) rotate(0deg); } }
-      `}</style>
-
-      {/* Hero Text Content */}
-      <div ref={textRef} className="relative z-10 text-center px-6 max-w-[960px] pt-16">
-        {/* Crest Motif */}
-        <div className="hero-reveal mb-6 flex items-center justify-center gap-3">
-          <div className="w-12 h-px bg-gradient-to-r from-transparent to-gold/70" />
-          <NJLogo size={60} variant="emblem" className="ring-2 ring-gold/40 shadow-[0_6px_25px_rgba(74,21,75,0.12)]" />
-          <div className="w-12 h-px bg-gradient-to-l from-transparent to-gold/70" />
-        </div>
-
-        <p className="hero-reveal eyebrow mb-5 text-[#8c6510] tracking-[0.3em]">
-          Royal Gold &amp; Diamond House · Hyderabad
-        </p>
-
-        <h1
-          className="hero-reveal font-serif font-light leading-[1.08] text-[#2a0835] mb-6 tracking-[-0.01em]"
-          style={{ fontSize: 'clamp(3.2rem, 8vw, 7.2rem)' }}
-        >
-          A Royal Legacy<br />
-          <em className="shimmer-text italic font-normal">In Fine Gold.</em><br />
-          Since 1990.
-        </h1>
-
-        <p
-          className="hero-reveal font-sans text-[#5a4860] tracking-[0.08em] mb-10 max-w-[580px] mx-auto text-[0.95rem] md:text-[1.05rem]"
-        >
-          Mastercrafted heritage jewellery, royal bridal harams, and certified diamonds — worn with pride for generations.
-        </p>
-
-        <div className="hero-reveal flex items-center justify-center gap-6 flex-wrap">
-          <a
-            href="#collections"
-            className="inline-flex items-center gap-3 font-sans text-[0.68rem] tracking-[0.22em] uppercase text-[#2a0835] bg-gradient-to-r from-gold-light via-gold to-[#a17714] font-semibold px-8 py-3.5 no-underline hover:shadow-[0_8px_30px_rgba(212,175,55,0.4)] hover:scale-105 transition-all duration-300 rounded-sm"
-          >
-            Explore Collections <span className="text-base leading-none">→</span>
-          </a>
-          <a
-            href="#about"
-            className="inline-flex items-center gap-2 font-sans text-[0.68rem] tracking-[0.2em] font-medium uppercase text-purple-royal hover:text-purple-royal/80 no-underline border border-purple-royal/30 hover:border-purple-royal px-7 py-3.5 bg-purple-soft/60 hover:bg-purple-soft backdrop-blur-sm transition-all duration-300 rounded-sm"
-          >
-            The Maison Story
-          </a>
-        </div>
-      </div>
-
-      {/* Scroll indicator */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10">
-        <span className="font-sans text-[0.52rem] tracking-[0.3em] uppercase text-[#8c7a96]">Scroll</span>
+    <>
+      <section className="relative w-full min-h-[85vh] lg:min-h-[90vh] flex items-center justify-center overflow-hidden bg-[#ffffff] pt-8 pb-16 px-6 md:px-12">
+        {/* Subtle Pearl Ivory Glow & Background Framing */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#fdfbf7] via-[#ffffff] to-[#faf6f0] pointer-events-none" />
         <div
-          className="w-px h-10 bg-gradient-to-b from-gold via-purple-royal to-transparent"
-          style={{ animation: 'pulse-line 2s ease infinite' }}
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[550px] rounded-full pointer-events-none opacity-25"
+          style={{ background: 'radial-gradient(circle, rgba(212,175,55,0.2) 0%, rgba(147,51,234,0.06) 45%, transparent 70%)' }}
         />
-      </div>
-    </section>
+
+        {/* Fine Editorial Gold Borders */}
+        <div className="absolute top-6 left-6 w-8 h-8 border-t border-l border-gold/40 pointer-events-none hidden md:block" />
+        <div className="absolute top-6 right-6 w-8 h-8 border-t border-r border-gold/40 pointer-events-none hidden md:block" />
+        <div className="absolute bottom-6 left-6 w-8 h-8 border-b border-l border-gold/40 pointer-events-none hidden md:block" />
+        <div className="absolute bottom-6 right-6 w-8 h-8 border-b border-r border-gold/40 pointer-events-none hidden md:block" />
+
+        {/* Content Container */}
+        <div className="max-w-[1280px] w-full mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          
+          {/* Left Text Column (7 cols) */}
+          <div className="lg:col-span-7 text-left">
+            {/* Campaign Eyebrow */}
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-[#faf6f0] border border-gold/35 rounded-full mb-6 shadow-xs">
+              <CrownIcon size={14} color="#8c6510" />
+              <span className="font-sans text-[0.62rem] md:text-[0.68rem] tracking-[0.22em] uppercase font-semibold text-[#8c6510]">
+                Festive &amp; Bridal Lookbook · Autumn 2026
+              </span>
+            </div>
+
+            {/* Main Headline */}
+            <h1 className="font-serif font-light text-[#2a0835] leading-[1.04] tracking-[-0.01em] mb-6 text-[2.9rem] sm:text-[3.8rem] md:text-[4.6rem] xl:text-[5.2rem]">
+              Where Nizami Splendour Meets <em className="italic font-normal text-[#8c6510]">Imperial Gold.</em>
+            </h1>
+
+            {/* Editorial Narrative */}
+            <p className="font-sans text-[0.94rem] md:text-[1.05rem] leading-[1.8] text-[#5a4860] max-w-[580px] mb-8">
+              Three decades of master goldsmithing in Hyderabad. We hand-craft heirloom bridal sets, certified diamond solitaires, and antique temple treasures for the discerning connoisseur.
+            </p>
+
+            {/* Actions */}
+            <div className="flex items-center gap-4 flex-wrap mb-10">
+              <a
+                href="#categories"
+                className="inline-flex items-center gap-2.5 font-sans text-[0.7rem] tracking-[0.2em] font-semibold uppercase text-[#2a0835] bg-gradient-to-r from-gold-light via-gold to-[#a17714] px-8 py-3.5 no-underline hover:shadow-[0_6px_25px_rgba(212,175,55,0.4)] hover:scale-[1.02] transition-all duration-300 rounded-sm"
+              >
+                <span>Explore The Royal Edit</span>
+                <span className="text-base leading-none">→</span>
+              </a>
+
+              <button
+                onClick={() => setAppointmentOpen(true)}
+                className="inline-flex items-center gap-2 font-sans text-[0.7rem] tracking-[0.18em] font-semibold uppercase text-purple-royal hover:text-white border border-purple-royal/40 hover:bg-purple-royal px-7 py-3.5 bg-white transition-all duration-300 rounded-sm cursor-pointer shadow-xs"
+              >
+                <SparkleIcon size={14} color="#8c6510" />
+                <span>Reserve VIP Suite</span>
+              </button>
+            </div>
+
+            {/* Trust Badges */}
+            <div className="pt-6 border-t border-gold/20 grid grid-cols-3 gap-3 max-w-[540px]">
+              <div className="flex items-center gap-2">
+                <HallmarkIcon size={18} color="#8c6510" />
+                <span className="font-sans text-[0.62rem] tracking-[0.1em] uppercase font-semibold text-[#2a0835] leading-tight">
+                  100% BIS 916 Hallmarked
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CertificateIcon size={18} color="#8c6510" />
+                <span className="font-sans text-[0.62rem] tracking-[0.1em] uppercase font-semibold text-[#2a0835] leading-tight">
+                  IGI &amp; GIA Certified
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CrownIcon size={18} color="#8c6510" />
+                <span className="font-sans text-[0.62rem] tracking-[0.1em] uppercase font-semibold text-[#2a0835] leading-tight">
+                  36-Yr Karigar Lineage
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Image Column (5 cols) */}
+          <div className="lg:col-span-5 relative">
+            <div className="relative mx-auto max-w-[440px] rounded-sm overflow-hidden border border-gold/35 shadow-[0_20px_50px_rgba(42,8,53,0.12)] bg-[#faf6f0] p-2.5">
+              <div className="relative w-full aspect-[4/5] rounded-xs overflow-hidden">
+                <Image
+                  src="/hero-ring.jpg"
+                  alt="NJ Jewellers mastercrafted royal gold and diamond bridal haram"
+                  fill
+                  style={{ objectFit: 'cover', objectPosition: 'center 35%' }}
+                  priority
+                  sizes="(max-width: 768px) 100vw, 450px"
+                  className="hover:scale-105 transition-transform duration-1000"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#2a0835]/60 via-transparent to-transparent pointer-events-none" />
+                
+                {/* Floating Emblem Tag */}
+                <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-3.5 border border-gold/30 rounded-sm flex items-center justify-between shadow-sm">
+                  <div className="flex items-center gap-3">
+                    <NJLogo size={36} variant="emblem" />
+                    <div>
+                      <p className="font-serif text-[0.92rem] text-[#2a0835] font-medium leading-none">The Nizami Jadau Choker</p>
+                      <p className="font-sans text-[0.55rem] tracking-[0.15em] uppercase text-[#8c6510] font-semibold mt-1">22K Gold · Handcrafted Polki</p>
+                    </div>
+                  </div>
+                  <span className="font-sans text-[0.58rem] tracking-[0.15em] uppercase px-2.5 py-1 bg-purple-soft text-purple-royal font-semibold border border-purple-royal/20 rounded-xs">
+                    Limited
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Ornate corner frame */}
+            <div className="absolute -top-3 -right-3 w-12 h-12 border-t-2 border-r-2 border-gold pointer-events-none hidden sm:block" />
+            <div className="absolute -bottom-3 -left-3 w-12 h-12 border-b-2 border-l-2 border-gold pointer-events-none hidden sm:block" />
+          </div>
+        </div>
+      </section>
+
+      {/* Appointment Modal */}
+      <AppointmentModal isOpen={appointmentOpen} onClose={() => setAppointmentOpen(false)} />
+    </>
   );
 }
+
 
 

@@ -1,27 +1,31 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { HallmarkIcon, SparkleIcon, CrownIcon } from './Icons';
 
 const testimonials = [
   {
-    quote: 'The Bridal Haram Made Our Wedding Majestic!',
-    body: 'The Kundan Polki set was breathtaking in person. Every single guest complimented the royal craftsmanship — NJ Jewellers made me feel like royalty.',
-    name: 'Ananya P.',
+    quote: 'The Nizami Polki Haram was the crowning glory of my wedding day.',
+    body: 'The uncut polki diamonds and deep Meenakari back-work were breathtaking in every wedding photograph. The private styling suite at Jubilee Hills made our entire family feel cherished. Truly the royal jeweller of Hyderabad.',
+    name: 'Dr. Radhika Rao & Aditya V.',
+    occasion: 'Taj Falaknuma Palace Wedding',
     city: 'Hyderabad',
-    emoji: '👰',
+    initials: 'RR',
   },
   {
-    quote: 'Three generations, one trusted jeweller.',
-    body: "My grandmother got her heirloom jewellery crafted here in the 1990s. My mother bought hers, and last month I chose my bespoke diamond ring at NJ Jewellers.",
-    name: 'Lakshmi R.',
+    quote: 'Three generations of our family trust only NJ Jewellers for bridal gold.',
+    body: 'My grandmother had her bridal jewellery crafted here in the 1990s. Last month, when choosing my diamond solitaire engagement ring and wedding haram, the purity transparency and certified HUID paperwork were immaculate.',
+    name: 'Lakshmi Ramachandran',
+    occasion: 'Family Heirloom Trousseau',
     city: 'Secunderabad',
-    emoji: '👑',
+    initials: 'LR',
   },
   {
-    quote: 'Bespoke karigar service that truly listens.',
-    body: "I brought an old sketch of an antique temple necklace. The master karigars recreated it with such love and precision — it exceeded all my expectations.",
-    name: 'Priya M.',
-    city: 'Jubilee Hills',
-    emoji: '💎',
+    quote: 'Bespoke karigar artistry that brought my grandmother’s heirloom back to life.',
+    body: 'I brought an antique Deccani necklace design that had been in our family for decades. The master karigars rendered 3D CAD models, kept me updated at every stage, and delivered a flawless 22K temple gold masterpiece.',
+    name: 'Priya Mukherjee Reddy',
+    occasion: 'Bespoke Karigar Commission',
+    city: 'Jubilee Hills, Hyderabad',
+    initials: 'PR',
   },
 ];
 
@@ -35,8 +39,8 @@ export default function TestimonialsSection() {
       setTimeout(() => {
         setActive((a) => (a + 1) % testimonials.length);
         setFading(false);
-      }, 400);
-    }, 5500);
+      }, 350);
+    }, 6000);
     return () => clearInterval(interval);
   }, []);
 
@@ -45,49 +49,48 @@ export default function TestimonialsSection() {
   return (
     <section
       className="relative overflow-hidden bg-[#faf6f0] border-t border-gold/25"
-      style={{ padding: 'clamp(80px,10vw,140px) clamp(1.5rem,6vw,6rem)' }}
+      style={{ padding: 'clamp(70px,9vw,130px) clamp(1.5rem,6vw,6rem)' }}
     >
-      {/* Subtle BG glow */}
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] rounded-full pointer-events-none opacity-20"
-        style={{ background: 'radial-gradient(ellipse, rgba(212,175,55,0.2) 0%, transparent 70%)' }}
-      />
+      <div className="max-w-[920px] mx-auto text-center relative z-10">
+        <div className="inline-flex items-center gap-2 text-[#8c6510] mb-6">
+          <CrownIcon size={16} color="#8c6510" />
+          <span className="eyebrow">Patron Testimonials &amp; Weddings</span>
+        </div>
 
-      <div className="max-w-[850px] mx-auto text-center relative z-10">
-        <p className="eyebrow mb-8 text-[#8c6510]">Patron Stories</p>
-
-        {/* Large quote mark */}
-        <div className="font-serif text-[7rem] md:text-[9rem] leading-[0.3] text-gold/30 mb-6 select-none font-light">
+        {/* Subtle quotation mark */}
+        <div className="font-serif text-[6rem] md:text-[8rem] leading-[0.25] text-gold/30 mb-6 select-none font-light">
           “
         </div>
 
         <div
-          className="transition-all duration-400"
-          style={{ opacity: fading ? 0 : 1, transform: fading ? 'translateY(10px)' : 'translateY(0)' }}
+          className="transition-all duration-350"
+          style={{ opacity: fading ? 0 : 1, transform: fading ? 'translateY(8px)' : 'translateY(0)' }}
         >
           <h2
-            className="font-serif font-normal italic text-[#2a0835] leading-[1.3] mb-6"
-            style={{ fontSize: 'clamp(1.7rem,3vw,2.6rem)' }}
+            className="font-serif font-light text-[#2a0835] leading-[1.25] mb-6 text-[1.8rem] sm:text-[2.2rem] md:text-[2.6rem]"
           >
             &ldquo;{t.quote}&rdquo;
           </h2>
-          <p className="font-sans text-[0.94rem] leading-[1.9] text-[#5a4860] max-w-[620px] mx-auto mb-10">
+          
+          <p className="font-sans text-[0.94rem] leading-[1.9] text-[#5a4860] max-w-[680px] mx-auto mb-10">
             {t.body}
           </p>
 
           <div className="flex items-center justify-center gap-4">
-            <div className="w-11 h-11 rounded-full bg-white border border-gold/40 flex items-center justify-center text-lg shadow-sm">
-              {t.emoji}
+            <div className="w-12 h-12 rounded-full bg-[#2a0835] border border-gold/50 flex items-center justify-center font-serif text-[1.1rem] text-gold-light shadow-sm">
+              {t.initials}
             </div>
             <div className="text-left">
-              <div className="font-serif text-lg font-medium text-[#2a0835]">{t.name}</div>
-              <div className="font-sans text-[0.62rem] tracking-[0.18em] uppercase font-semibold text-[#8c6510]">{t.city}</div>
+              <div className="font-serif text-[1.15rem] font-medium text-[#2a0835]">{t.name}</div>
+              <div className="font-sans text-[0.62rem] tracking-[0.16em] uppercase font-semibold text-[#8c6510] mt-0.5">
+                {t.occasion} · {t.city}
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Dots */}
-        <div className="flex gap-2.5 justify-center mt-12">
+        {/* Carousel Indicators */}
+        <div className="flex gap-2 justify-center mt-12">
           {testimonials.map((_, i) => (
             <button
               key={i}
@@ -96,22 +99,32 @@ export default function TestimonialsSection() {
                 setTimeout(() => {
                   setActive(i);
                   setFading(false);
-                }, 300);
+                }, 250);
               }}
-              className="h-1.5 rounded-full border-none cursor-pointer transition-all duration-400"
+              className="h-1.5 rounded-full border-none cursor-pointer transition-all duration-300"
               style={{
-                width: i === active ? '28px' : '7px',
+                width: i === active ? '32px' : '8px',
                 background:
                   i === active
-                    ? 'linear-gradient(90deg, #8c6510, #b8860b)'
-                    : 'rgba(184,134,11,0.25)',
+                    ? '#8c6510'
+                    : 'rgba(140,101,16,0.25)',
               }}
             />
           ))}
+        </div>
+
+        {/* Press mentions */}
+        <div className="mt-16 pt-8 border-t border-gold/20 flex items-center justify-center gap-8 md:gap-14 flex-wrap opacity-70">
+          <span className="font-serif text-[0.95rem] tracking-[0.18em] uppercase text-[#5a4860]">Vogue Wedding Showcase</span>
+          <span className="text-gold/40">·</span>
+          <span className="font-serif text-[0.95rem] tracking-[0.18em] uppercase text-[#5a4860]">Harper&apos;s Bazaar Bride</span>
+          <span className="text-gold/40">·</span>
+          <span className="font-serif text-[0.95rem] tracking-[0.18em] uppercase text-[#5a4860]">All India Gem &amp; Jewellery Council</span>
         </div>
       </div>
     </section>
   );
 }
+
 
 
