@@ -1,5 +1,4 @@
 import SmoothScroll from './components/SmoothScroll';
-import TopBarTicker from './components/TopBarTicker';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import AboutSection from './components/AboutSection';
@@ -15,7 +14,6 @@ import Footer from './components/Footer';
 export default function Home() {
   return (
     <SmoothScroll>
-      <TopBarTicker />
       <Navbar />
       <main id="main-content">
         <HeroSection />
@@ -32,4 +30,3 @@ export default function Home() {
     </SmoothScroll>
   );
 }
-
