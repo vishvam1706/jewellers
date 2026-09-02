@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import AboutSection from './components/AboutSection';
 import CollectionsSection from './components/CollectionsSection';
+import ReelsSection from './components/ReelsSection';
 import CategorySection from './components/CategorySection';
 import CraftsmanshipSection from './components/CraftsmanshipSection';
 import WhyUsSection from './components/WhyUsSection';
@@ -19,6 +20,7 @@ export default function Home() {
         <HeroSection />
         <AboutSection />
         <CollectionsSection />
+        <ReelsSection />
         <CategorySection />
         <CraftsmanshipSection />
         <WhyUsSection />
@@ -30,3 +32,4 @@ export default function Home() {
     </SmoothScroll>
   );
 }
+

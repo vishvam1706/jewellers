@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import NJLogo from './NJLogo';
 
-const navLinks = ['Collections', 'Craftsmanship', 'About', 'Contact'];
+const navLinks = ['Collections', 'Reels', 'Craftsmanship', 'About', 'Contact'];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
